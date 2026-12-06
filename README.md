@@ -120,6 +120,11 @@ cover-letter-builder/
 - [pdfmake](https://github.com/bpampuch/pdfmake) 0.2 (MIT), vendored in `assets/vendor/`.
 - Fonts under the SIL Open Font License 1.1: Inter, Roboto, Lato, Source Serif 4 and PT Serif (`assets/vendor/fonts/OFL-LICENSES.txt`).
 
+## Part of a free career toolkit
+
+All six run in the browser with no sign-up and cross-link in their footers:
+[Resume Builder](https://bigo47025.github.io/resume-builder/) · [Cover Letter Builder](https://bigo47025.github.io/cover-letter-builder/) · [Job Application Tracker](https://bigo47025.github.io/job-application-tracker/) · [Job Finder add-on](https://bigo47025.github.io/job-finder-extension/) · [Job Post Decoder](https://bigo47025.github.io/job-post-decoder/) · [Interview Prep Cards](https://bigo47025.github.io/interview-prep-cards/)
+
 ## License
 
 Released under the [MIT License](LICENSE).
