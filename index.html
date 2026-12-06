@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cover Letter Builder: free, guided, real PDF download</title>
+<meta name="description" content="A free, guided cover letter builder: opening hook, why me, why them and closing, with four tones, idea starters, live checks and templates that match Resume Builder. Downloads a real text PDF. No sign-up, nothing leaves your browser.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cover Letter Builder: free, guided, real PDF">
+<meta property="og:description" content="Guided fields, four tones, idea starters and templates that match Resume Builder. Real text PDF, no sign-up, nothing leaves your browser.">
+<meta property="og:url" content="https://bigo47025.github.io/cover-letter-builder/">
+<meta property="og:image" content="https://bigo47025.github.io/cover-letter-builder/docs/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cover Letter Builder: free, guided, real PDF">
+<meta name="twitter:description" content="Guided fields, four tones, idea starters, matching templates and a real text PDF.">
+<meta name="twitter:image" content="https://bigo47025.github.io/cover-letter-builder/docs/social-preview.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/letter.css">
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the editor</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Cover Letter Builder home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+    <span>Cover Letter Builder<small>Free · private · matches your resume</small></span>
+  </a>
+  <span class="spacer"></span>
+  <div class="actions">
+    <details class="menu" id="fileMenu">
+      <summary class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hide-sm">File</span></summary>
+      <div class="menu-list" role="menu">
+        <button type="button" role="menuitem" data-act="sample">Load the sample letter</button>
+        <button type="button" role="menuitem" data-act="from-resume" id="menuResume">Use my Resume Builder info</button>
+        <button type="button" role="menuitem" data-act="copy">Copy as plain text</button>
+        <button type="button" role="menuitem" data-act="export-json">Save a backup (.json)</button>
+        <label role="menuitem" class="menu-file">Open a backup (.json)<input type="file" accept="application/json,.json" id="importFile" class="sr-only"></label>
+        <button type="button" role="menuitem" data-act="clear" class="danger">Start over (clear everything)</button>
+      </div>
+    </details>
+    <button type="button" class="btn hide-sm" data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy text</button>
+    <button type="button" class="btn primary" data-act="pdf" id="pdfBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span class="long">Download</span>PDF</button>
+  </div>
+</header>
+
+<main class="layout" id="main">
+  <div class="pane edit" id="editor" tabindex="-1" aria-label="Cover letter editor">
+    <div id="resumeBanner"></div>
+    <div id="designCard"></div>
+    <div id="fromCard"></div>
+    <div id="toCard"></div>
+    <div id="letterCard"></div>
+    <p class="privacy-note"><strong>Your data stays here.</strong> Your letter is saved in this browser only. If you used Resume Builder on this site, this app can <em>read</em> your contact details and style from it; it never changes your resume. Nothing is uploaded and there is no tracking.</p>
+  </div>
+  <div class="pane prev" aria-label="Live preview">
+    <div class="prev-bar">
+      <span id="fit" class="pill" role="status" aria-live="polite">Checking fit…</span>
+      <span class="hint" id="words"></span>
+      <span class="spacer"></span>
+      <span class="hint" id="paperTxt"></span>
+    </div>
+    <div class="prev-scroll" id="prevScroll">
+      <div class="prev-stage" id="stage"><div id="page" class="page-wrap"></div></div>
+    </div>
+  </div>
+</main>
+
+<nav class="mtabs no-print" aria-label="Switch view">
+  <button type="button" data-tab="edit" aria-pressed="true">Edit</button>
+  <button type="button" data-tab="preview" aria-pressed="false">Preview</button>
+</nav>
+
+<footer class="family">
+  <span>Free career toolkit:</span>
+  <a href="https://bigo47025.github.io/resume-builder/">Resume Builder</a><span class="sep">·</span>
+  <a href="https://bigo47025.github.io/cover-letter-builder/" aria-current="page">Cover Letter Builder</a><span class="sep">·</span>
+  <a href="https://bigo47025.github.io/job-application-tracker/">Job Application Tracker</a><span class="sep">·</span>
+  <a href="https://github.com/Bigo47025/cover-letter-builder">Source on GitHub</a>
+  <span class="sep">·</span><span>MIT licensed, no ads, no tracking</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/vendor/pdfmake.min.js" defer></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

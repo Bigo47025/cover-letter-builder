@@ -1,0 +1,24 @@
+{
+  "tones": {
+    "professional": { "label": "Professional", "greeting": "Dear {to},", "signoff": "Sincerely,",
+      "hook": ["I am writing to apply for the {role} position at {company}.", "I was pleased to see the {role} opening at {company}, and I would like to be considered for it.", "Please accept this letter as my application for the {role} role at {company}."],
+      "whyMe": ["In my current role, I [did something specific], which [measurable result].", "Over the past [X] years, I have built strong skills in [skill] and [skill], most recently by [achievement].", "My background in [field] has prepared me to [key part of the job]."],
+      "whyThem": ["I am drawn to {company} because of [something specific: a product, value or recent news].", "The focus at {company} on [area] matches the work I find most rewarding.", "I would welcome the chance to contribute to [team or goal] at {company}."],
+      "closing": ["Thank you for your time and consideration. I would welcome the opportunity to discuss how I can contribute to {company}.", "I have attached my resume and would be glad to talk further at your convenience.", "Thank you for considering my application. I look forward to hearing from you."] },
+    "warm": { "label": "Warm", "greeting": "Dear {to},", "signoff": "Warm regards,",
+      "hook": ["I've admired the work {company} does for a long time, and the {role} opening felt like a natural next step for me.", "When I saw that {company} is hiring for the {role} role, I got genuinely excited.", "A friend once described {company} as [nice thing], and everything I've learned since has proven them right."],
+      "whyMe": ["What I enjoy most is [type of work], like the time I [specific story with a result].", "People I work with would say I'm the one who [strength], which helped my team [result].", "I care a lot about [value], and it shows in how I [do the work]."],
+      "whyThem": ["I love how {company} [specific thing you admire].", "Your team's approach to [area] is exactly how I like to work.", "I'd be proud to help {company} [goal or mission]."],
+      "closing": ["Thank you so much for reading. I'd love to chat about how I could help {company}.", "I'd be thrilled to talk more, and I'm grateful for your time.", "Thanks for considering me. I hope we get the chance to talk soon."] },
+    "confident": { "label": "Confident", "greeting": "Dear {to},", "signoff": "Best regards,",
+      "hook": ["The {role} role at {company} calls for someone who delivers results from day one, and that is exactly what I do.", "As a candidate for the {role} role, I [biggest strength], and I'd like to bring that to {company}.", "In my last role I [headline achievement with a number]. I'm ready to do the same for {company}."],
+      "whyMe": ["I [achievement] by [how], delivering [number] in [time].", "I have led [project/team] and consistently [result with a number].", "My track record speaks for itself: [result], [result] and [result]."],
+      "whyThem": ["{company} is [position or ambition], and I know how to help you get there faster.", "Your push into [area] is where my experience makes the biggest difference.", "I'm choosing {company} because [specific reason], and I'm ready to contribute immediately."],
+      "closing": ["I'd welcome a conversation about the results I can deliver for {company}.", "Let's talk about how I can help your team hit its goals this year.", "I look forward to discussing the impact I can make at {company}."] },
+    "concise": { "label": "Concise", "greeting": "Dear {to},", "signoff": "Thank you,",
+      "hook": ["I'm applying for the {role} role at {company}.", "I'd like to be considered for the {role} opening at {company}.", "Please consider me for the {role} position."],
+      "whyMe": ["Highlights: [result], [result], [result].", "I bring [X] years of [skill] and a record of [result].", "Most relevant: I [achievement]."],
+      "whyThem": ["I want to work at {company} because [one specific reason].", "The [product/mission] at {company} is a strong match for my experience.", "Your work on [area] is exactly where I can help."],
+      "closing": ["Thank you for your time. I'd welcome a short call.", "My resume is attached. I look forward to hearing from you.", "Thanks for considering my application."] }
+  }
+}

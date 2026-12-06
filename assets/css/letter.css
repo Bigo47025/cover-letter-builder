@@ -1,0 +1,20 @@
+/* Cover Letter Builder additions on top of the shared layout */
+:root{--brand:#0d9488;--brand-ink:#115e59;--brand-soft:#ccfbf1}
+.banner{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--brand-soft);border:1px solid #99f6e4;color:#134e4a;font-size:13px}
+.banner .btn{margin-left:auto;flex:none}
+.para{margin-top:14px}
+.para:first-child{margin-top:0}
+.para-h{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.para-h .label{font-size:13px;color:var(--ink)}
+.para .hint{margin:2px 0 6px}
+.para textarea{min-height:96px}
+.ideas{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.idea{display:block;width:100%;text-align:left;border:1px dashed var(--line-2);background:var(--soft);border-radius:9px;padding:7px 10px;font-size:12.5px;color:#334155;cursor:pointer;line-height:1.4}
+.idea:hover{border-color:var(--brand);color:var(--brand-ink);background:#fff}
+.idea b{color:var(--brand-ink);font-weight:700;margin-right:4px}
+.checks{display:flex;flex-direction:column;gap:6px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#334155}
+.chk::before{content:"";width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-top:6px;flex:none}
+.chk.warn::before{background:var(--warn)}.chk.ok::before{background:var(--ok)}
+.tone-seg{display:flex;flex-wrap:wrap}
+.tone-seg button{flex:1}

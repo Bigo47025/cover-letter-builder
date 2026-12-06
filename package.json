@@ -1,0 +1,13 @@
+{
+  "name": "cover-letter-builder",
+  "version": "1.0.0",
+  "description": "Free guided cover letter builder with tones, idea starters and templates that match Resume Builder. Real text PDF.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node tests/letter.test.mjs",
+    "e2e": "node tests/e2e.cjs http://127.0.0.1:8080/",
+    "serve": "python3 -m http.server 8080"
+  }
+}
