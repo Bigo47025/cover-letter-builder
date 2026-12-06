@@ -1,5 +1,5 @@
 /* Cover Letter Builder additions on top of the shared layout */
-:root{--brand:#0d9488;--brand-ink:#115e59;--brand-soft:#ccfbf1}
+:root{--brand:#0f766e;--brand-ink:#115e59;--brand-soft:#ccfbf1}
 .banner{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--brand-soft);border:1px solid #99f6e4;color:#134e4a;font-size:13px}
 .banner .btn{margin-left:auto;flex:none}
 .para{margin-top:14px}
@@ -18,3 +18,8 @@
 .chk.warn::before{background:var(--warn)}.chk.ok::before{background:var(--ok)}
 .tone-seg{display:flex;flex-wrap:wrap}
 .tone-seg button{flex:1}
+
+/* Layout stability: reserve the first screen so content drawn by JavaScript does not push the footer up and down (CLS). */
+main{min-height:100vh;min-height:100svh}
+/* Layout stability: the note under the editor appears once the editor cards are drawn, instead of being pushed down by them (CLS). */
+.pane.edit:has(> #designCard:empty) > .privacy-note{display:none}

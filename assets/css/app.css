@@ -104,7 +104,7 @@
 /* mobile */
 .mtabs{display:none}
 @media (max-width:900px){
-  .layout{display:block;height:auto;min-height:0}
+  .layout{display:block;height:auto;min-height:100vh;min-height:100svh}
   .pane.edit{border-right:0;padding:12px 12px 90px}
   .pane.prev{display:none;min-height:calc(100dvh - 57px);padding-bottom:70px}
   body.show-preview .pane.edit{display:none}

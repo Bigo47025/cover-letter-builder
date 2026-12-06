@@ -40,7 +40,7 @@ Screenshots use the built-in sample letter. **Every name, company and detail in 
 
 ## How it works
 
-- Shares `doc-engine.js` with Resume Builder: the letter becomes a small layout description in points, rendered to HTML for the preview and to a [pdfmake](https://pdfmake.github.io/) document for the PDF, using the same bundled fonts.
+- Shares `doc-engine.js` with Resume Builder: the letter becomes a small layout description in points, rendered to HTML for the preview and to a [pdfmake](https://pdfmake.github.io/) document for the PDF, using the same bundled fonts. The “fits on one page” check builds the real PDF in a background worker, so typing never stutters on phones.
 - Idea starters live in `data/starters.json` (four tones × four paragraphs × three ideas). `{company}`, `{role}` and `{to}` are filled from the job details as you type.
 - Both apps are served from `bigo47025.github.io`, so they share one browser storage area. This app reads Resume Builder's `resume-builder:v1` key and never writes to it; its own letter lives under `cover-letter-builder:v1`.
 

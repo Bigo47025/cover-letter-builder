@@ -1,5 +1,5 @@
 // Cover Letter Builder: guided editor, tone ideas, live preview, fit check and text PDF.
-import { TEMPLATES, FONTS, PAPER, ACCENTS, metrics, pageHTML, pdfDefinition, makePdf, pdfBlob, download, slug, esc, settingsWithDefaults } from './doc-engine.js';
+import { TEMPLATES, FONTS, PAPER, ACCENTS, metrics, pageHTML, pdfDefinition, makePdf, ensurePdfMake, countPages, pdfBlob, download, slug, esc, settingsWithDefaults } from './doc-engine.js';
 import { KEY, CONTACT_FIELDS, TO_FIELDS, PARAS, TONES, blankLetter, normalize, readResume, applyResume, buildIR, plainText, checks, fill, wordCount, today } from './letter-model.js';
 import { sampleLetter } from './sample.js';
 
@@ -91,12 +91,10 @@ function layoutPreview() {
 function scheduleFit() {
   clearTimeout(fT);
   fT = setTimeout(async () => {
-    if (!window.pdfMake) { scheduleFit(); return; }
     const my = ++seq;
     try {
-      let pages = 0; const ir = buildIR(data, starters);
-      const pdf = await makePdf(pdfDefinition(ir, ir.M, {}, n => { pages = n; }), ir.M.font, FONT_BASE);
-      await new Promise(r => pdf.getBuffer(r));
+      const ir = buildIR(data, starters);
+      const pages = await countPages(ir, ir.M, FONT_BASE);
       if (my !== seq) return;
       const el = $('#fit'); el.dataset.pages = pages;
       if (pages <= 1) { el.className = 'pill ok'; el.textContent = '✓ Fits on one page'; } else { el.className = 'pill warn'; el.textContent = `${pages} pages: a cover letter should fit on one`; }
@@ -107,7 +105,7 @@ function scheduleFit() {
 async function exportPdf() {
   const btn = $('#pdfBtn'), old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Building PDF…';
   try {
-    if (!window.pdfMake) throw new Error('PDF engine still loading, try again in a second');
+    await ensurePdfMake();
     const ir = buildIR(data, starters), c = data.contact;
     const pdf = await makePdf(pdfDefinition(ir, ir.M, { title: `${c.name || 'Cover letter'}: cover letter${data.to.company ? ' for ' + data.to.company : ''}`, author: c.name || '', subject: 'Cover letter' }), ir.M.font, FONT_BASE);
     download(await pdfBlob(pdf), `${slug(c.name || 'my')}-cover-letter${data.to.company ? '-' + slug(data.to.company) : ''}.pdf`);
@@ -179,3 +177,4 @@ addEventListener('storage', e => { if (e.key === 'resume-builder:v1') renderBann
   if (msg) toast(msg);
 })();
 window.__letter = { get data() { return data; } };
+
